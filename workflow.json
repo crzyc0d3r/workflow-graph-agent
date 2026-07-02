@@ -1,0 +1,38 @@
+{
+  "name": "agent-core",
+  "description": "A personal-assistant agent core expressed as an explicit, inspectable workflow graph: multi-channel triggers, short/long-term memory, routing, tools, LLM reply, memory write-back, channel-matched output.",
+  "nodes": [
+    {"id": "trigger_telegram", "type": "trigger", "config": {"channel": "telegram"}},
+    {"id": "trigger_slack", "type": "trigger", "config": {"channel": "slack"}},
+    {"id": "normalize", "type": "transform", "config": {"op": "normalize"}},
+    {"id": "memory_read_short", "type": "memory_read", "config": {"kind": "short"}},
+    {"id": "memory_read_long", "type": "memory_read", "config": {"kind": "long"}},
+    {"id": "router", "type": "router", "config": {"routes": ["calc", "clock", "remember", "chat"]}},
+    {"id": "tool_calc", "type": "tool", "config": {"tool": "calc"}},
+    {"id": "tool_clock", "type": "tool", "config": {"tool": "clock"}},
+    {"id": "memory_store_fact", "type": "memory_write", "config": {"kind": "long"}},
+    {"id": "llm_chat", "type": "llm", "config": {"style": "concise"}},
+    {"id": "compose", "type": "transform", "config": {"op": "compose"}},
+    {"id": "memory_write_turn", "type": "memory_write", "config": {"kind": "short"}},
+    {"id": "out_telegram", "type": "output", "config": {"channel": "telegram"}},
+    {"id": "out_slack", "type": "output", "config": {"channel": "slack"}}
+  ],
+  "edges": [
+    {"from": "trigger_telegram", "to": "normalize"},
+    {"from": "trigger_slack", "to": "normalize"},
+    {"from": "normalize", "to": "memory_read_short"},
+    {"from": "memory_read_short", "to": "memory_read_long"},
+    {"from": "memory_read_long", "to": "router"},
+    {"from": "router", "to": "tool_calc", "when": "calc"},
+    {"from": "router", "to": "tool_clock", "when": "clock"},
+    {"from": "router", "to": "memory_store_fact", "when": "remember"},
+    {"from": "router", "to": "llm_chat", "when": "chat"},
+    {"from": "tool_calc", "to": "compose"},
+    {"from": "tool_clock", "to": "compose"},
+    {"from": "memory_store_fact", "to": "compose"},
+    {"from": "llm_chat", "to": "compose"},
+    {"from": "compose", "to": "memory_write_turn"},
+    {"from": "memory_write_turn", "to": "out_telegram", "when_channel": "telegram"},
+    {"from": "memory_write_turn", "to": "out_slack", "when_channel": "slack"}
+  ]
+}
