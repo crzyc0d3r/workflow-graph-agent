@@ -1,7 +1,7 @@
-# workflow-graph-agent
+# An assistant built from a workflow graph
 
-An assistant-agent core rebuilt as an **explicit, inspectable workflow
-graph** instead of orchestration logic buried inside a runtime.
+The assistant uses an **explicit workflow graph**. Inspect its nodes and
+conditional edges, run it and compare the execution trace with the graph.
 
 Personal-agent gateways typically run a multi-stage loop -- channel
 intake, routing, memory reads, tool execution, reply, memory write-back,
@@ -45,25 +45,7 @@ always the orchestration you *see*.
 
 (Equivalent to `python engine.py --export-mermaid`.)
 
-```mermaid
-flowchart TD
-    trigger_telegram(["trigger: telegram"]) --> normalize
-    trigger_slack(["trigger: slack"]) --> normalize
-    normalize["normalize text"] --> memory_read_short["read short-term memory"]
-    memory_read_short --> memory_read_long["read long-term memory"]
-    memory_read_long --> router{router}
-    router -->|calc| tool_calc["tool: calculator"]
-    router -->|clock| tool_clock["tool: clock"]
-    router -->|remember| memory_store_fact["write long-term fact"]
-    router -->|chat| llm_chat["LLM reply (mock or API)"]
-    tool_calc --> compose["compose reply"]
-    tool_clock --> compose
-    memory_store_fact --> compose
-    llm_chat --> compose
-    compose --> memory_write_turn["append turn to short-term memory"]
-    memory_write_turn -->|telegram| out_telegram[["output: telegram"]]
-    memory_write_turn -->|slack| out_slack[["output: slack"]]
-```
+![An assistant built from a workflow graph · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
