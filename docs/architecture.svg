@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="735" height="1261" viewBox="0 0 735 1261" role="img" aria-labelledby="title description">
+  <title id="title">An assistant built from a workflow graph · Architecture and data flow</title>
+  <desc id="description">trigger: telegram → normalize text. trigger: slack → normalize text. normalize text → read short-term memory. read short-term memory → read long-term memory. read long-term memory → router. router → tool: calculator (calc). router → tool: clock (clock). router → write long-term fact (remember). router → LLM reply (mock or API) (chat). tool: calculator → compose reply. tool: clock → compose reply. write long-term fact → compose reply. LLM reply (mock or API) → compose reply. compose reply → append turn to short-term memory. append turn to short-term memory → output: telegram (telegram). append turn to short-term memory → output: slack (slack).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+  </defs>
+  <rect x="1" y="1" width="733" height="1259" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M245.18,68.3 C256.87,79.69 270.13,92.61 282.52,104.67" class="edge-bg"/><path d="M245.18,68.3 C256.87,79.69 270.13,92.61 282.52,104.67" class="edge"/><polygon class="arrow" points="284.99,102.04 289.85,111.81 279.95,107.21"/></g>
+    <g class="gray"><path d="M408.82,68.3 C397.13,79.69 383.87,92.61 371.48,104.67" class="edge-bg"/><path d="M408.82,68.3 C397.13,79.69 383.87,92.61 371.48,104.67" class="edge"/><polygon class="arrow" points="374.05,107.21 364.15,111.81 369.01,102.04"/></g>
+    <g class="gray"><path d="M327,183.22 C327,193.27 327,204.55 327,215.51" class="edge-bg"/><path d="M327,183.22 C327,193.27 327,204.55 327,215.51" class="edge"/><polygon class="arrow" points="330.6,215.35 327,225.65 323.39,215.35"/></g>
+    <g class="gray"><path d="M327,306.29 C327,316.53 327,327.81 327,338.69" class="edge-bg"/><path d="M327,306.29 C327,316.53 327,327.81 327,338.69" class="edge"/><polygon class="arrow" points="330.6,338.39 327,348.69 323.39,338.39"/></g>
+    <g class="gray"><path d="M327,429.35 C327,439.55 327,450.75 327,461.45" class="edge-bg"/><path d="M327,429.35 C327,439.55 327,450.75 327,461.45" class="edge"/><polygon class="arrow" points="330.6,461.34 327,471.64 323.39,461.34"/></g>
+    <g class="gray"><path d="M253.7,530.53 C228.89,539.25 201.94,551.2 180,567 161.46,580.35 144.83,599.23 131.81,616.56" class="edge-bg"/><path d="M253.7,530.53 C228.89,539.25 201.94,551.2 180,567 161.46,580.35 144.83,599.23 131.81,616.56" class="edge"/><polygon class="arrow" points="135.05,618.23 126.1,624.47 129.21,614.01"/></g>
+    <g class="gray"><path d="M361.18,544.29 C383.43,565.97 412.68,594.46 436.71,617.86" class="edge-bg"/><path d="M361.18,544.29 C383.43,565.97 412.68,594.46 436.71,617.86" class="edge"/><polygon class="arrow" points="438.97,615.03 443.83,624.8 433.94,620.2"/></g>
+    <g class="gray"><path d="M309.74,544.42 C298.29,567.48 283.49,599.09 273,628 260.49,662.49 249.83,702.61 242.51,732.96" class="edge-bg"/><path d="M309.74,544.42 C298.29,567.48 283.49,599.09 273,628 260.49,662.49 249.83,702.61 242.51,732.96" class="edge"/><polygon class="arrow" points="246.07,733.56 240.2,742.76 239.06,731.91"/></g>
+    <g class="gray"><path d="M400.35,520.57 C462.08,533.16 545.36,562.08 578,628 593.48,659.27 588.59,698.47 580.17,729.24" class="edge-bg"/><path d="M400.35,520.57 C462.08,533.16 545.36,562.08 578,628 593.48,659.27 588.59,698.47 580.17,729.24" class="edge"/><polygon class="arrow" points="583.66,730.13 577.24,738.95 576.76,728.05"/></g>
+    <g class="gray"><path d="M89.36,696.37 C77.78,730.59 66.82,783.68 93,819 111.36,843.78 178.2,863.93 239.9,877.8" class="edge-bg"/><path d="M89.36,696.37 C77.78,730.59 66.82,783.68 93,819 111.36,843.78 178.2,863.93 239.9,877.8" class="edge"/><polygon class="arrow" points="240.65,874.28 249.94,880 239.11,881.32"/></g>
+    <g class="gray"><path d="M455.51,696.31 C445.37,710.32 434,727.05 425,743 404.95,778.55 386.49,821.03 373.72,852.68" class="edge-bg"/><path d="M455.51,696.31 C445.37,710.32 434,727.05 425,743 404.95,778.55 386.49,821.03 373.72,852.68" class="edge"/><polygon class="arrow" points="377.22,853.64 370.06,861.88 370.52,850.97"/></g>
+    <g class="gray"><path d="M267.2,815.22 C280.68,827.94 296.26,842.63 310.57,856.13" class="edge-bg"/><path d="M267.2,815.22 C280.68,827.94 296.26,842.63 310.57,856.13" class="edge"/><polygon class="arrow" points="312.83,853.31 317.85,863 307.88,858.56"/></g>
+    <g class="gray"><path d="M495.57,819.34 C473.62,831.87 449.05,845.89 426.72,858.64" class="edge-bg"/><path d="M495.57,819.34 C473.62,831.87 449.05,845.89 426.72,858.64" class="edge"/><polygon class="arrow" points="428.72,861.65 417.99,863.62 425.15,855.39"/></g>
+    <g class="gray"><path d="M356,934.22 C356,944.27 356,955.55 356,966.51" class="edge-bg"/><path d="M356,934.22 C356,944.27 356,955.55 356,966.51" class="edge"/><polygon class="arrow" points="359.6,966.35 356,976.65 352.39,966.35"/></g>
+    <g class="gray"><path d="M327.92,1057.28 C311.51,1079.06 290.71,1106.68 273.46,1129.58" class="edge-bg"/><path d="M327.92,1057.28 C311.51,1079.06 290.71,1106.68 273.46,1129.58" class="edge"/><polygon class="arrow" points="276.5,1131.53 267.43,1137.59 270.74,1127.19"/></g>
+    <g class="gray"><path d="M394.42,1057.29 C401.23,1064.58 408.04,1072.34 414,1080 425.7,1095.06 437.06,1112.6 446.58,1128.42" class="edge-bg"/><path d="M394.42,1057.29 C401.23,1064.58 408.04,1072.34 414,1080 425.7,1095.06 437.06,1112.6 446.58,1128.42" class="edge"/><polygon class="arrow" points="449.67,1126.56 451.79,1137.27 443.46,1130.22"/></g>
+    <g class="ink"><rect class="node" x="99.5" y="0" width="223" height="68" rx="26"/><circle class="well" cx="130.5" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(117.3,20.8) scale(.55)"/><text x="232" y="40" class="main">trigger: telegram</text></g>
+    <g class="blue"><rect class="node" x="226.5" y="115" width="201" height="68" rx="14"/><circle class="well" cx="257.5" cy="149" r="20"/><use xlink:href="#i-filter" transform="translate(244.3,135.8) scale(.55)"/><text x="348" y="155" class="main">normalize text</text></g>
+    <g class="ink"><rect class="node" x="349" y="0" width="188" height="68" rx="26"/><circle class="well" cx="380" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(366.8,20.8) scale(.55)"/><text x="464" y="40" class="main">trigger: slack</text></g>
+    <g class="green"><rect class="node" x="220" y="230" width="214" height="76" rx="14"/><circle class="well" cx="251" cy="268" r="20"/><use xlink:href="#i-db" transform="translate(237.8,254.8) scale(.55)"/><text x="348" y="262.5" class="main">read short-term</text><text x="348" y="285.5" class="main">memory</text></g>
+    <g class="green"><rect class="node" x="223" y="353" width="208" height="76" rx="14"/><circle class="well" cx="254" cy="391" r="20"/><use xlink:href="#i-db" transform="translate(240.8,377.8) scale(.55)"/><text x="348" y="385.5" class="main">read long-term</text><text x="348" y="408.5" class="main">memory</text></g>
+    <g class="amber"><rect class="node" x="254" y="476" width="146" height="68" rx="14"/><circle class="well" cx="285" cy="510" r="20"/><use xlink:href="#i-split" transform="translate(271.8,496.8) scale(.55)"/><text x="348" y="516" class="main">router</text></g>
+    <g class="blue"><rect class="node" x="0" y="628" width="206" height="68" rx="14"/><circle class="well" cx="31" cy="662" r="20"/><use xlink:href="#i-doc" transform="translate(17.8,648.8) scale(.55)"/><text x="124" y="668" class="main">tool: calculator</text></g>
+    <g class="blue"><rect class="node" x="398" y="628" width="166" height="68" rx="14"/><circle class="well" cx="429" cy="662" r="20"/><use xlink:href="#i-doc" transform="translate(415.8,648.8) scale(.55)"/><text x="502" y="668" class="main">tool: clock</text></g>
+    <g class="green"><rect class="node" x="106.5" y="747" width="251" height="68" rx="14"/><circle class="well" cx="137.5" cy="781" r="20"/><use xlink:href="#i-pen" transform="translate(124.3,767.8) scale(.55)"/><text x="253" y="787" class="main">write long-term fact</text></g>
+    <g class="violet"><rect class="node" x="439" y="743" width="244" height="76" rx="14"/><circle class="well" cx="470" cy="781" r="20"/><use xlink:href="#i-chip" transform="translate(456.8,767.8) scale(.55)"/><text x="582" y="775.5" class="main">LLM reply (mock or</text><text x="582" y="798.5" class="main">API)</text></g>
+    <g class="green"><rect class="node" x="254" y="866" width="204" height="68" rx="14"/><circle class="well" cx="285" cy="900" r="20"/><use xlink:href="#i-pen" transform="translate(271.8,886.8) scale(.55)"/><text x="377" y="906" class="main">compose reply</text></g>
+    <g class="green"><rect class="node" x="232" y="981" width="248" height="76" rx="14"/><circle class="well" cx="263" cy="1019" r="20"/><use xlink:href="#i-db" transform="translate(249.8,1005.8) scale(.55)"/><text x="377" y="1013.5" class="main">append turn to</text><text x="377" y="1036.5" class="main">short-term memory</text></g>
+    <g class="green"><rect class="node" x="128.5" y="1141" width="223" height="68" rx="14"/><circle class="well" cx="159.5" cy="1175" r="20"/><use xlink:href="#i-check" transform="translate(146.3,1161.8) scale(.55)"/><text x="261" y="1181" class="main">output: telegram</text></g>
+    <g class="green"><rect class="node" x="378.5" y="1141" width="187" height="68" rx="14"/><circle class="well" cx="409.5" cy="1175" r="20"/><use xlink:href="#i-check" transform="translate(396.3,1161.8) scale(.55)"/><text x="493" y="1181" class="main">output: slack</text></g>
+    <g class="gray"><rect class="pill" x="184" y="571" width="52" height="30" rx="10"/><text x="210" y="591.6" class="badge">calc</text></g>
+    <g class="gray"><rect class="pill" x="426.32" y="571" width="62" height="30" rx="10"/><text x="457.32" y="591.6" class="badge">clock</text></g>
+    <g class="gray"><rect class="pill" x="277" y="647" width="103" height="30" rx="10"/><text x="328.5" y="667.6" class="badge">remember</text></g>
+    <g class="gray"><rect class="pill" x="592.07" y="647" width="55" height="30" rx="10"/><text x="619.57" y="667.6" class="badge">chat</text></g>
+    <g class="gray"><rect class="pill" x="312.39" y="1084" width="92" height="30" rx="10"/><text x="358.39" y="1104.6" class="badge">telegram</text></g>
+    <g class="gray"><rect class="pill" x="443.81" y="1084" width="60" height="30" rx="10"/><text x="473.81" y="1104.6" class="badge">slack</text></g>
+  </g>
+</svg>
